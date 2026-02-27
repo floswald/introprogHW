@@ -37,31 +37,6 @@ mkdir -p programming-hw/hw1
 # 3. go into that new directory, i.e. into ~/programming-hw/hw1
 cd programming-hw/hw1
 
-# checking the folder exists now
-# don't touch
-[ -d ~/programming-hw/hw1 ] && echo "directory created successfully" || exit 1
-
-# download with wget if file does not exist yet
-# if wget does not work for you, manually download from the below URL and place into `~/programming-hw/hw1` as `movies.dat`
-# first let me check whether you have wget installed and install it otherwise for you:
-# don't touch
-command -v wget || { [[ "$OSTYPE" == "darwin"* ]] && brew install wget || sudo apt-get install -y wget; }
-echo ""
-# don't touch
-if [ ! -f  movies.dat ]; then
-    echo "File not found!"
-    echo "will download now to current directory now\n"
-    echo ""
-    wget https://raw.githubusercontent.com/sidooms/MovieTweetings/44c525d0c766944910686c60697203cda39305d6/snapshots/10K/movies.dat -O./movies.dat
-fi
-
-# check file exists now
-# don't touch
-if [ ! -f  movies.dat ]; then
-    echo "File not found! Error."
-    exit 1
-fi
-
 # 4. look at first 4 rows of downloaded data in `movies.dat`. look at this output and try to understand how it is structured. the file ending is `dat`. however, how could you also denominate such a file?
 # three variables separated by ::. the file could also be a txt
 
@@ -109,11 +84,11 @@ awk -F '::' '{print $3}' movies.dat | awk '{print split($0, a, "\\|")}'
 # 8. finish the pipeline by adding 2 commands, exactly like in class, that will produce a contingency table
 # we want to know how many movies belong to 0,1,2,... etc genres. 
 
- awk -F '::' '{print $3}' _filename_ | awk '{print split($0, a, "\\|")}' | sort | uniq -c
+ awk -F '::' '{print $3}' movies.dat | awk '{print split($0, a, "\\|")}' | sort | uniq -c
 
 # 9. redirect (>) the output of your pipeline to a file `outtable.txt` in the current directory
 
- awk -F '::' '{print $3}' _filename_ | awk '{print split($0, a, "\\|")}' | sort | uniq -c > outtable.txt
+ awk -F '::' '{print $3}' movies.dat | awk '{print split($0, a, "\\|")}' | sort | uniq -c > outtable.txt
 
 
 # dont touch

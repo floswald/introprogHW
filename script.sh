@@ -29,7 +29,7 @@ echo "Matteo Morgia"
 # all lines where you need to take action are numbered.
 
 # 1. Go to your home directory:
-cd /Users/Gio
+cd
 
 # 2. from your home, creating a directory structure: new folder `programming-hw`, and inside that folder create folder `hw1`
 mkdir -p ./programming-hw
